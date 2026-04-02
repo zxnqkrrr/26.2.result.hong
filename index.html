@@ -1,0 +1,282 @@
+
+<style>
+  .section { margin: 0 0 2rem; }
+  .section-title { font-size: 13px; font-weight: 500; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.05em; margin: 0 0 12px; }
+  .metric-row { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; margin-bottom: 1.5rem; }
+  .metric { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 14px 16px; }
+  .metric-label { font-size: 12px; color: var(--color-text-secondary); margin-bottom: 4px; }
+  .metric-value { font-size: 22px; font-weight: 500; color: var(--color-text-primary); }
+  .metric-sub { font-size: 11px; color: var(--color-text-tertiary); margin-top: 2px; }
+  .tier-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+  .tier-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 14px 16px; }
+  .tier-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .tier-badge { font-size: 11px; font-weight: 500; padding: 3px 10px; border-radius: var(--border-radius-md); }
+  .badge-focus { background: #E6F1FB; color: #0C447C; }
+  .badge-growth { background: #EAF3DE; color: #3B6D11; }
+  .badge-maintain { background: #FAEEDA; color: #633806; }
+  .badge-watch { background: #FCEBEB; color: #791F1F; }
+  .tier-name { font-size: 14px; font-weight: 500; color: var(--color-text-primary); }
+  .client-row { display: flex; justify-content: space-between; align-items: center; padding: 5px 0; border-bottom: 0.5px solid var(--color-border-tertiary); font-size: 13px; }
+  .client-row:last-child { border-bottom: none; }
+  .client-name { color: var(--color-text-primary); }
+  .client-amt { font-weight: 500; color: var(--color-text-primary); }
+  .client-tags { display: flex; gap: 4px; margin-top: 2px; }
+  .tag { font-size: 10px; padding: 1px 6px; border-radius: 10px; }
+  .tag-pexu { background: #EEEDFE; color: #3C3489; }
+  .tag-stobo { background: #E1F5EE; color: #0F6E56; }
+  .tag-chol { background: #FAEEDA; color: #633806; }
+  .tag-device { background: #FAECE7; color: #993C1D; }
+  .tag-diabetic { background: #F1EFE8; color: #5F5E5A; }
+  .chart-wrap { position: relative; width: 100%; height: 260px; }
+  .product-bar-wrap { margin-top: 1.5rem; }
+  .pbar-row { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; font-size: 12px; }
+  .pbar-label { width: 160px; flex-shrink: 0; color: var(--color-text-secondary); text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pbar-track { flex: 1; height: 14px; background: var(--color-background-secondary); border-radius: 3px; overflow: hidden; }
+  .pbar-fill { height: 100%; border-radius: 3px; }
+  .pbar-val { width: 80px; flex-shrink: 0; color: var(--color-text-primary); font-weight: 500; }
+  .legend-row { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--color-text-secondary); margin-bottom: 8px; }
+  .leg-item { display: flex; align-items: center; gap: 4px; }
+  .leg-sq { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+</style>
+
+<div style="padding: 0.5rem 0;">
+  <div class="metric-row">
+    <div class="metric">
+      <div class="metric-label">2월 총 실적</div>
+      <div class="metric-value">1.19억</div>
+      <div class="metric-sub">118,889,609원</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">거래처 수</div>
+      <div class="metric-value">32개</div>
+      <div class="metric-sub">처방 발생 기준</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">처방 품목 수</div>
+      <div class="metric-value">101개</div>
+      <div class="metric-sub">기준품명 기준</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">세란 의존도</div>
+      <div class="metric-value">28.3%</div>
+      <div class="metric-sub">단일 거래처 최대</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">거래처 분류</div>
+    <div class="tier-grid">
+
+      <div class="tier-card">
+        <div class="tier-header">
+          <span class="tier-badge badge-focus">집중처</span>
+          <span class="tier-name">매출 상위 · 다품목</span>
+        </div>
+        <div class="client-row">
+          <div>
+            <div class="client-name">세란내과의원</div>
+            <div class="client-tags"><span class="tag tag-chol">고지혈</span><span class="tag tag-device">모비케어</span></div>
+          </div>
+          <div class="client-amt">3,370만</div>
+        </div>
+        <div class="client-row">
+          <div>
+            <div class="client-name">서울강민신경과의원</div>
+            <div class="client-tags"><span class="tag tag-pexu">펙수클루</span><span class="tag tag-chol">베아셉트</span></div>
+          </div>
+          <div class="client-amt">868만</div>
+        </div>
+        <div class="client-row">
+          <div>
+            <div class="client-name">연세든든내과</div>
+            <div class="client-tags"><span class="tag tag-stobo">스토보</span><span class="tag tag-pexu">펙수클루</span></div>
+          </div>
+          <div class="client-amt">843만</div>
+        </div>
+        <div class="client-row">
+          <div>
+            <div class="client-name">박기호내과의원</div>
+            <div class="client-tags"><span class="tag tag-chol">고지혈</span><span class="tag tag-diabetic">당뇨</span></div>
+          </div>
+          <div class="client-amt">809만</div>
+        </div>
+        <div class="client-row">
+          <div>
+            <div class="client-name">서울진내과</div>
+            <div class="client-tags"><span class="tag tag-diabetic">당뇨</span><span class="tag tag-pexu">펙수클루</span></div>
+          </div>
+          <div class="client-amt">770만</div>
+        </div>
+      </div>
+
+      <div class="tier-card">
+        <div class="tier-header">
+          <span class="tier-badge badge-growth">성장가능처</span>
+          <span class="tier-name">케파 대비 저실적</span>
+        </div>
+        <div class="client-row">
+          <div>
+            <div class="client-name">삼성바른내과의원</div>
+            <div class="client-tags"><span class="tag tag-pexu">펙수클루</span><span class="tag tag-diabetic">당뇨</span></div>
+          </div>
+          <div class="client-amt">578만</div>
+        </div>
+        <div class="client-row">
+          <div>
+            <div class="client-name">류마내과의원</div>
+            <div class="client-tags"><span class="tag tag-chol">세비카</span><span class="tag tag-pexu">펙수클루</span></div>
+          </div>
+          <div class="client-amt">484만</div>
+        </div>
+        <div class="client-row">
+          <div>
+            <div class="client-name">삼성편한내과의원</div>
+            <div class="client-tags"><span class="tag tag-stobo">스토보 최다</span></div>
+          </div>
+          <div class="client-amt">367만</div>
+        </div>
+        <div class="client-row">
+          <div>
+            <div class="client-name">서울하내과의원</div>
+            <div class="client-tags"><span class="tag tag-chol">고지혈</span><span class="tag tag-pexu">펙수無</span></div>
+          </div>
+          <div class="client-amt">467만</div>
+        </div>
+        <div class="client-row">
+          <div>
+            <div class="client-name">메디휴제일내과</div>
+            <div class="client-tags"><span class="tag tag-diabetic">당뇨</span><span class="tag tag-device">카트BP</span></div>
+          </div>
+          <div class="client-amt">543만</div>
+        </div>
+      </div>
+
+      <div class="tier-card">
+        <div class="tier-header">
+          <span class="tier-badge badge-maintain">유지관리처</span>
+          <span class="tier-name">안정적 · 이탈 방어</span>
+        </div>
+        <div class="client-row">
+          <div><div class="client-name">정내과의원</div><div class="client-tags"><span class="tag tag-chol">크레스토</span><span class="tag tag-pexu">펙수</span></div></div>
+          <div class="client-amt">406만</div>
+        </div>
+        <div class="client-row">
+          <div><div class="client-name">연세정성내과의원</div><div class="client-tags"><span class="tag tag-device">카트BP</span><span class="tag tag-chol">세비카</span></div></div>
+          <div class="client-amt">307만</div>
+        </div>
+        <div class="client-row">
+          <div><div class="client-name">정기수내과</div><div class="client-tags"><span class="tag tag-diabetic">당뇨</span></div></div>
+          <div class="client-amt">263만</div>
+        </div>
+        <div class="client-row">
+          <div><div class="client-name">방내과의원</div><div class="client-tags"><span class="tag tag-diabetic">릭시아나</span></div></div>
+          <div class="client-amt">252만</div>
+        </div>
+        <div class="client-row">
+          <div><div class="client-name">다나가정의원</div><div class="client-tags"><span class="tag tag-chol">크레젯</span><span class="tag tag-pexu">펙수</span></div></div>
+          <div class="client-amt">236만</div>
+        </div>
+      </div>
+
+      <div class="tier-card">
+        <div class="tier-header">
+          <span class="tier-badge badge-watch">요주의/저실적</span>
+          <span class="tier-name">방어 or 전환 필요</span>
+        </div>
+        <div class="client-row">
+          <div><div class="client-name">서울박내과</div><div class="client-tags"><span class="tag tag-pexu">펙수 미미</span></div></div>
+          <div class="client-amt">63만</div>
+        </div>
+        <div class="client-row">
+          <div><div class="client-name">강서척정형외과</div><div class="client-tags"><span class="tag tag-stobo">스토보</span></div></div>
+          <div class="client-amt">31만</div>
+        </div>
+        <div class="client-row">
+          <div><div class="client-name">이지정신건강의학과</div><div class="client-tags"><span class="tag tag-pexu">펙수</span></div></div>
+          <div class="client-amt">26만</div>
+        </div>
+        <div class="client-row">
+          <div><div class="client-name">복복한이비인후과</div><div class="client-tags"><span class="tag tag-pexu">펙수 소량</span></div></div>
+          <div class="client-amt">16만</div>
+        </div>
+        <div class="client-row">
+          <div><div class="client-name">고려정형외과의원</div><div class="client-tags"><span class="tag tag-pexu">펙수만</span></div></div>
+          <div class="client-amt">7만</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">품목 계열별 실적 TOP 15</div>
+    <div class="legend-row">
+      <span class="leg-item"><span class="leg-sq" style="background:#378ADD;"></span>고지혈증</span>
+      <span class="leg-item"><span class="leg-sq" style="background:#1D9E75;"></span>P-CAB(펙수)</span>
+      <span class="leg-item"><span class="leg-sq" style="background:#D85A30;"></span>골다공증(스토보)</span>
+      <span class="leg-item"><span class="leg-sq" style="background:#7F77DD;"></span>당뇨/고혈압</span>
+      <span class="leg-item"><span class="leg-sq" style="background:#BA7517;"></span>의료기기/기타</span>
+    </div>
+    <div class="product-bar-wrap" id="pbars"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">주요 품목 처방처 분포</div>
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;">
+      <div class="tier-card">
+        <div style="font-size:12px;font-weight:500;color:var(--color-text-secondary);margin-bottom:8px;">펙수클루 합계 1,218만원</div>
+        <div class="client-row"><span class="client-name" style="font-size:12px;">강민신경과</span><span style="font-size:12px;font-weight:500;">434만</span></div>
+        <div class="client-row"><span class="client-name" style="font-size:12px;">세란내과</span><span style="font-size:12px;font-weight:500;">187만</span></div>
+        <div class="client-row"><span class="client-name" style="font-size:12px;">열린성모이비인후과</span><span style="font-size:12px;font-weight:500;">106만</span></div>
+        <div class="client-row"><span class="client-name" style="font-size:12px;">류마내과</span><span style="font-size:12px;font-weight:500;">86만</span></div>
+        <div class="client-row"><span class="client-name" style="font-size:12px;">삼성바른내과</span><span style="font-size:12px;font-weight:500;">85만</span></div>
+      </div>
+      <div class="tier-card">
+        <div style="font-size:12px;font-weight:500;color:var(--color-text-secondary);margin-bottom:8px;">스토보클로 합계 455만원</div>
+        <div class="client-row"><span class="client-name" style="font-size:12px;">삼성편한내과</span><span style="font-size:12px;font-weight:500;">197만</span></div>
+        <div class="client-row"><span class="client-name" style="font-size:12px;">푸른정형외과</span><span style="font-size:12px;font-weight:500;">139만</span></div>
+        <div class="client-row"><span class="client-name" style="font-size:12px;">연세든든내과</span><span style="font-size:12px;font-weight:500;">79만</span></div>
+        <div class="client-row"><span class="client-name" style="font-size:12px;">강서척정형외과</span><span style="font-size:12px;font-weight:500;">31만</span></div>
+        <div class="client-row"><span class="client-name" style="font-size:12px;">화곡탑정형외과</span><span style="font-size:12px;font-weight:500;">9만</span></div>
+      </div>
+      <div class="tier-card">
+        <div style="font-size:12px;font-weight:500;color:var(--color-text-secondary);margin-bottom:8px;">고지혈증 계열 합계 2,986만원</div>
+        <div class="client-row"><span class="client-name" style="font-size:12px;">세란내과</span><span style="font-size:12px;font-weight:500;">1,434만</span></div>
+        <div class="client-row"><span class="client-name" style="font-size:12px;">박기호내과</span><span style="font-size:12px;font-weight:500;">371만</span></div>
+        <div class="client-row"><span class="client-name" style="font-size:12px;">서울진내과</span><span style="font-size:12px;font-weight:500;">217만</span></div>
+        <div class="client-row"><span class="client-name" style="font-size:12px;">연세든든내과</span><span style="font-size:12px;font-weight:500;">125만</span></div>
+        <div class="client-row"><span class="client-name" style="font-size:12px;">정내과의원</span><span style="font-size:12px;font-weight:500;">106만</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const products = [
+  { name: '크레젯정10/5mg', val: 9873781, color: '#378ADD' },
+  { name: '펙수클루정40mg', val: 9543405, color: '#1D9E75' },
+  { name: '크레스토정5mg', val: 6975436, color: '#378ADD' },
+  { name: '크레스토정10mg', val: 6500923, color: '#378ADD' },
+  { name: '세비카정5/20mg', val: 6302560, color: '#7F77DD' },
+  { name: '제미메트서방정50/1000', val: 5443706, color: '#7F77DD' },
+  { name: '스토보클로프리필드', val: 4478707, color: '#D85A30' },
+  { name: '제미메트서방정50/500', val: 4464444, color: '#7F77DD' },
+  { name: '제미글로정50mg', val: 3144840, color: '#7F77DD' },
+  { name: '크레젯정10/10mg', val: 2960951, color: '#378ADD' },
+  { name: '올메텍정10mg', val: 2735357, color: '#7F77DD' },
+  { name: '모비케어프리미엄', val: 2678182, color: '#BA7517' },
+  { name: '다이아벡스XR1000', val: 2663161, color: '#7F77DD' },
+  { name: '올메텍정20mg', val: 2436919, color: '#7F77DD' },
+  { name: '펙수클루정10mg', val: 2381639, color: '#1D9E75' },
+];
+const max = products[0].val;
+const wrap = document.getElementById('pbars');
+products.forEach(p => {
+  const pct = Math.round(p.val / max * 100);
+  const val = (p.val / 10000).toFixed(0);
+  wrap.innerHTML += `<div class="pbar-row">
+    <div class="pbar-label">${p.name}</div>
+    <div class="pbar-track"><div class="pbar-fill" style="width:${pct}%;background:${p.color};"></div></div>
+    <div class="pbar-val">${val}만원</div>
+  </div>`;
+});
+</script>
